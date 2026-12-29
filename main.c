@@ -1,0 +1,57 @@
+#include <stdio.h>
+
+void display_menu(void);
+int read_temperature(float *temperature);
+float to_farenheit(float temperature);
+float to_celsius(float temperature);
+
+int main(void) {
+	float temperature;
+	int choice;
+
+	display_menu();
+	
+	if (scanf("%d", &choice) != 1 || (choice != 1 && choice != 2)) {
+		fprintf(stderr,"Error: Invalid option\n");
+		return 1;
+	}
+	
+	if (choice == 1) {
+		printf("Temperature (°F): ");
+		if (read_temperature(&temperature) != 0) {
+			return 1;
+		}
+		printf("Result %.2f °C\n", to_celsius(temperature));
+	} else {
+		printf("Temperature (°C): ");
+		if (read_temperature(&temperature) != 0) {
+			return 1;
+		}
+		printf("Result: %.2f °F\n", to_farenheit(temperature));
+	}
+
+	return 0;
+}
+
+void display_menu(void) {
+	printf("Temperature Converter\n"
+			"1.) Farenheit to Celsius\n"
+			"2.) Celsius to Farenheit\n"
+			"Select (1-2): ");
+}
+
+int read_temperature(float *temperature) {
+	if (scanf("%f", temperature) != 1) {
+		fprintf(stderr, "Error: Invalid temperature\n");
+		return 1;
+	}
+	return 0;
+}
+
+float to_celsius(float temperature) {
+	return (temperature - 32) * 5.0 / 9.0;
+}
+
+float to_farenheit(float temperature) {
+	return temperature * 9.0 / 5.0 + 32;
+}
