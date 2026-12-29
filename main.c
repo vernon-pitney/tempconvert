@@ -2,7 +2,7 @@
 
 void display_menu(void);
 int read_temperature(float *temperature);
-float to_farenheit(float temperature);
+float to_fahrenheit(float temperature);
 float to_celsius(float temperature);
 
 int main(void) {
@@ -27,7 +27,7 @@ int main(void) {
 		if (read_temperature(&temperature) != 0) {
 			return 1;
 		}
-		printf("Result: %.2f °F\n", to_farenheit(temperature));
+		printf("Result: %.2f °F\n", to_fahrenheit(temperature));
 	}
 
 	return 0;
@@ -35,8 +35,8 @@ int main(void) {
 
 void display_menu(void) {
 	printf("Temperature Converter\n"
-			"1.) Farenheit to Celsius\n"
-			"2.) Celsius to Farenheit\n"
+			"1.) Fahrenheit to Celsius\n"
+			"2.) Celsius to Fahrenheit\n"
 			"Select (1-2): ");
 }
 
@@ -52,6 +52,6 @@ float to_celsius(float temperature) {
 	return (temperature - 32) * 5.0 / 9.0;
 }
 
-float to_farenheit(float temperature) {
+float to_fahrenheit(float temperature) {
 	return temperature * 9.0 / 5.0 + 32;
 }
